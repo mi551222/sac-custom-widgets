@@ -1,0 +1,66 @@
+{
+  "id": "com.custom.widgets.SegmentedButton",
+  "version": "1.1.1",
+  "name": "Segmented Button",
+  "description": "Configurable segmented button group for SAC Stories. Replaces multiple individual buttons with a single scriptable widget.",
+  "newInstancePrefix": "SegmentedButton",
+  "icon": "https://cdn.jsdelivr.net/gh/mi551222/sac-custom-widgets@main/segmented-button/icon.png",
+  "vendor": "Custom",
+  "license": "",
+  "webcomponents": [
+    {
+      "kind": "main",
+      "tag": "custom-segmented-button",
+      "url": "https://cdn.jsdelivr.net/gh/mi551222/sac-custom-widgets@main/segmented-button/main.js",
+      "integrity": "sha256-kBDsLvFo+JJwRTMXUl+f+Ya/mo85rD3FHztGQTQEomw="
+    },
+    {
+      "kind": "builder",
+      "tag": "custom-segmented-button-builder",
+      "url": "https://cdn.jsdelivr.net/gh/mi551222/sac-custom-widgets@main/segmented-button/builder.js",
+      "integrity": "sha256-UPazDnJZQzLmMIWL/PSMfGX6JutvEtvu8DeTCgc5/Kw="
+    }
+  ],
+  "properties": {
+    "segments": {
+      "type": "string",
+      "description": "Comma-separated segment labels, e.g. \"R4Q,R2Q,CQ+1,F2Q,F4Q\". To use a different key from the display label, use Label|Key format per item, e.g. \"CQ+1|CQ1\".",
+      "default": "Option 1,Option 2,Option 3"
+    },
+    "selectedIndex": {
+      "type": "integer",
+      "description": "Zero-based index of the initially selected segment.",
+      "default": 0
+    },
+    "cssClass": {
+      "type": "string",
+      "description": "One or more CSS class names (space-separated) applied to the widget host. Use to override CSS custom properties for theming.",
+      "default": ""
+    }
+  },
+  "events": {
+    "onSelect": {
+      "description": "Fired when the user clicks a segment. Call getSelectedIndex() and getSelectedValue() inside the script body to read the current selection."
+    }
+  },
+  "methods": {
+    "setSelected": {
+      "description": "Programmatically set the active segment without firing onSelect. Pass an integer index (0-based) or a string matching the segment key or label.",
+      "parameters": [
+        {
+          "name": "indexOrKey",
+          "type": "string",
+          "description": "Integer index or string key/label of the segment to activate."
+        }
+      ]
+    },
+    "getSelectedIndex": {
+      "description": "Returns the zero-based index of the currently selected segment.",
+      "returnType": "integer"
+    },
+    "getSelectedValue": {
+      "description": "Returns the key of the currently selected segment. If no pipe separator is used, returns the full label string.",
+      "returnType": "string"
+    }
+  }
+}
